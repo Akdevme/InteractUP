@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, Mic, RefreshCw, Square } from 'lucide-react'
 import { LIVE_PROJECT_TRACKS, SPEAK_PROMPTS } from '../data/interactupData'
 
-export default function LiveProjectsAndBooth({ onOpenPortal }) {
+export default function LiveProjectsAndBooth({ onOpenPortal, onNavigate }) {
   const [selectedId, setSelectedId] = useState(LIVE_PROJECT_TRACKS[0].id)
   const activeTrack =
     LIVE_PROJECT_TRACKS.find((t) => t.id === selectedId) || LIVE_PROJECT_TRACKS[0]
@@ -123,7 +123,7 @@ export default function LiveProjectsAndBooth({ onOpenPortal }) {
               </button>
               <button
                 type="button"
-                onClick={() => onOpenPortal('NATIONAL CORE COMMITTEES')}
+                onClick={() => (onNavigate ? onNavigate('/committee') : onOpenPortal('NATIONAL CORE COMMITTEES'))}
                 className="font-mono text-xs font-bold uppercase tracking-wider px-4 py-3 bg-[#fff9eb] text-[#1f060a] border-2 border-[#1f060a] hover:bg-[#5d0d18] hover:text-[#fff9eb] transition-colors cursor-pointer"
               >
                 MEET COMMITTEES
@@ -140,14 +140,18 @@ export default function LiveProjectsAndBooth({ onOpenPortal }) {
                   key={track.id}
                   type="button"
                   onClick={() => setSelectedId(track.id)}
-                  className={`text-left w-full px-5 py-4 border-2 transition-all flex items-center justify-between gap-4 cursor-pointer ${
+                  className={`group text-left w-full px-5 py-4 border-2 transition-all duration-200 flex items-center justify-between gap-4 cursor-pointer ${
                     active
-                      ? 'bg-[#9fb2ac] text-[#1f060a] border-[#fff9eb] translate-x-1'
-                      : 'bg-[#2e0a10] text-[#fff9eb] border-[#fff9eb]/20 hover:border-[#9fb2ac]'
+                      ? 'bg-[#9fb2ac] text-[#1f060a] border-[#fff9eb] translate-x-1 shadow-[4px_4px_0px_#fff9eb]'
+                      : 'bg-[#2e0a10] text-[#fff9eb] border-[#fff9eb]/20 hover:bg-[#5d0d18] hover:border-[#9fb2ac] hover:translate-x-1.5'
                   }`}
                 >
                   <div>
-                    <div className="font-mono text-[10px] tracking-widest opacity-75">
+                    <div
+                      className={`font-mono text-[10px] tracking-widest transition-colors ${
+                        active ? 'opacity-80' : 'opacity-75 group-hover:text-[#9fb2ac] group-hover:opacity-100'
+                      }`}
+                    >
                       0{idx + 1} // {track.status.toUpperCase()}
                     </div>
                     <div className="font-grotesk font-bold text-lg sm:text-xl mt-0.5">
@@ -155,8 +159,10 @@ export default function LiveProjectsAndBooth({ onOpenPortal }) {
                     </div>
                   </div>
                   <ArrowRight
-                    className={`w-5 h-5 shrink-0 transition-transform ${
-                      active ? 'translate-x-0.5 text-[#1f060a]' : 'opacity-50'
+                    className={`w-5 h-5 shrink-0 transition-all duration-200 ${
+                      active
+                        ? 'translate-x-0.5 text-[#1f060a]'
+                        : 'opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:text-[#9fb2ac]'
                     }`}
                   />
                 </button>

@@ -1,0 +1,17 @@
+{
+  "name": "InteractUp™ — Global Public Speaking & Leadership Ecosystem",
+  "short_name": "InteractUp",
+  "description": "A 100% free global public speaking, leadership, and live project ecosystem with 6,000+ members across 45+ campuses.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1f060a",
+  "theme_color": "#5d0d18",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

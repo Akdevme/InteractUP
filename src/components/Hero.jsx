@@ -6,7 +6,7 @@ export default function Hero({ onNavigate, onOpenPortal, onWatchFilm }) {
   return (
     <section
       id="hero"
-      className="hero-gradient relative min-h-screen w-full overflow-x-clip flex flex-col justify-between pt-20 pb-8 px-5 sm:px-8 lg:px-12 z-10 sticky top-0"
+      className="hero-gradient relative min-h-[100dvh] w-full overflow-x-clip flex flex-col justify-between pt-16 sm:pt-20 pb-5 sm:pb-7 px-5 sm:px-8 lg:px-12 z-10 sticky top-0"
     >
       {/* Subtle halftone dot matrix overlay */}
       <div className="halftone-overlay pointer-events-none absolute inset-0" />
@@ -15,14 +15,14 @@ export default function Hero({ onNavigate, onOpenPortal, onWatchFilm }) {
       <PixelRain className="absolute inset-0 w-full h-full z-[5]" density={52} opacity={0.5} />
 
       {/* Top Display Wordmark */}
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto pt-4 sm:pt-6">
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto pt-2 sm:pt-4">
         <div className="flex items-start justify-center lg:justify-between">
           <div className="w-full text-center lg:text-left select-none leading-none">
             <h1 className="inline-flex flex-wrap items-baseline justify-center lg:justify-start gap-x-2">
               <span
                 className="font-grotesk font-bold text-[#fff9eb] tracking-[-0.055em]"
                 style={{
-                  fontSize: 'clamp(3.6rem, 11.8vw, 10.6rem)',
+                  fontSize: 'clamp(2.85rem, 8.6vw, 7.6rem)',
                   lineHeight: 0.88,
                   textShadow: '0 3px 0 rgba(13,13,13,0.14)',
                 }}
@@ -32,14 +32,14 @@ export default function Hero({ onNavigate, onOpenPortal, onWatchFilm }) {
               <span
                 className="font-script text-[#fff9eb] tracking-tight"
                 style={{
-                  fontSize: 'clamp(3.2rem, 10.4vw, 9.2rem)',
+                  fontSize: 'clamp(2.55rem, 7.6vw, 6.6rem)',
                   lineHeight: 0.9,
                   transform: 'translateY(4%)',
                 }}
               >
                 &amp;up
               </span>
-              <sup className="font-mono font-bold text-[#fff9eb] text-sm sm:text-xl lg:text-2xl -ml-1 sm:-ml-2 -translate-y-8 sm:-translate-y-16 lg:-translate-y-24">
+              <sup className="font-mono font-bold text-[#fff9eb] text-xs sm:text-base lg:text-xl -ml-1 sm:-ml-1.5 -translate-y-6 sm:-translate-y-12 lg:-translate-y-16">
                 TM
               </sup>
             </h1>
@@ -47,8 +47,8 @@ export default function Hero({ onNavigate, onOpenPortal, onWatchFilm }) {
         </div>
 
         {/* Left sub-headline under hero display */}
-        <div className="mt-4 sm:mt-6 max-w-md font-mono text-[11px] sm:text-xs tracking-wider uppercase text-[#fff9eb] leading-relaxed">
-          <p className="inline-flex items-center gap-2">
+        <div className="mt-3 sm:mt-4 max-w-md mx-auto lg:mx-0 text-center lg:text-left font-mono text-[10px] sm:text-xs tracking-wider uppercase text-[#fff9eb] leading-relaxed">
+          <p className="inline-flex items-center justify-center lg:justify-start gap-2">
             <span className="w-2 h-2 rounded-full bg-[#9fb2ac] animate-ping shrink-0" />
             <span>A 100% FREE GLOBAL PUBLIC SPEAKING &amp; LEADERSHIP ECOSYSTEM.</span>
           </p>
@@ -57,7 +57,7 @@ export default function Hero({ onNavigate, onOpenPortal, onWatchFilm }) {
       </div>
 
       {/* Center Interactive Three.js Exploding Pixel Laptop */}
-      <div className="relative z-20 flex items-center justify-center my-2 sm:my-0 lg:-mt-12">
+      <div className="relative z-20 flex items-center justify-center my-1 sm:my-2 lg:-mt-4">
         <HeroLaptop />
       </div>
 
@@ -99,7 +99,7 @@ export default function Hero({ onNavigate, onOpenPortal, onWatchFilm }) {
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
-              onClick={() => onOpenPortal('INTERACTUP WHATSAPP OFFICIAL')}
+              onClick={() => onNavigate('/matchmaker')}
               className="font-mono text-[11px] font-bold tracking-wider uppercase px-4 py-2.5 bg-[#5d0d18] text-[#fff9eb] border-2 border-[#1f060a] brutal-shadow-sm hover:bg-[#1f060a] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
             >
               FIND YOUR CIRCLE

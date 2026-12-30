@@ -94,7 +94,7 @@ export default function Footer({ onNavigate, onOpenPortal }) {
             </p>
             <div className="flex items-center gap-3 mt-6">
               <a
-                href="https://interactup.in/"
+                href="https://www.linkedin.com/company/interactup/"
                 target="_blank"
                 rel="noreferrer"
                 className="font-mono text-[11px] font-bold uppercase px-3 py-2 border border-[#fff9eb]/35 bg-[#1f060a]/50 backdrop-blur-sm hover:border-[#9fb2ac] hover:text-[#9fb2ac] transition-colors inline-flex items-center gap-1.5"
@@ -103,7 +103,7 @@ export default function Footer({ onNavigate, onOpenPortal }) {
                 LINKEDIN
               </a>
               <a
-                href="https://interactup.in/"
+                href="https://www.instagram.com/interactup/"
                 target="_blank"
                 rel="noreferrer"
                 className="font-mono text-[11px] font-bold uppercase px-3 py-2 border border-[#fff9eb]/35 bg-[#1f060a]/50 backdrop-blur-sm hover:border-[#9fb2ac] hover:text-[#9fb2ac] transition-colors inline-flex items-center gap-1.5"
@@ -120,12 +120,18 @@ export default function Footer({ onNavigate, onOpenPortal }) {
             </div>
             <ul className="space-y-2.5 font-mono text-xs uppercase tracking-wider">
               {[
-                { label: 'WHO WE ARE', href: '#who-we-are' },
-                { label: 'WHAT WE DO', href: '#what-we-do' },
-                { label: 'LIVE PROJECTS', href: '#live-projects' },
-                { label: '30S SPEAK BOOTH', href: '#speak-booth' },
-                { label: 'COLLEGE CHAPTERS', href: '#pathways' },
-                { label: 'APPLICATION PORTAL', href: '#portal' },
+                { label: 'HOME LOUNGE', href: '/' },
+                { label: '30S SPEAK BOOTH', href: '/booth' },
+                { label: 'UNIVERSITY IMMERSION', href: '/immersion' },
+                { label: 'EXPERIENCE GALLERY', href: '/gallery' },
+                { label: 'CORE COMMITTEE', href: '/committee' },
+                { label: 'COMMITTEE BENEFITS', href: '/committee-benefits' },
+                { label: 'CIRCLE MATCHMAKER', href: '/matchmaker' },
+                { label: 'STREAK ARENA', href: '/streak' },
+                { label: 'ANNOUNCEMENTS', href: '/announcements' },
+                { label: 'STARTUP LAUNCH', href: '/startup' },
+                { label: 'MIND NUTRIENTS', href: '/nutrients' },
+                { label: 'IMPACT & BRAND', href: '/impact' },
               ].map((item) => (
                 <li key={item.label}>
                   <button

@@ -43,20 +43,14 @@ export default function Navbar({ onNavigate, onOpenPortal, onMenuToggle }) {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-[60] transition-all duration-300 ${
-          scrolled || menuOpen
-            ? 'bg-[#26080d]/68 backdrop-blur-xl border-b border-[#fff9eb]/20 py-2.5'
-            : 'bg-transparent py-4'
-        }`}
-      >
+      <header className="fixed top-0 left-0 right-0 z-[60] bg-transparent py-3 sm:py-4 transition-all duration-300">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between relative">
           {/* Left: Real InteractUp Animated Emblem */}
           <a
-            href="#hero"
+            href="/"
             onClick={(e) => {
               e.preventDefault()
-              handleLinkClick('#hero')
+              handleLinkClick('/')
             }}
             className="group flex items-center gap-2 text-[#fff9eb] z-20"
             aria-label="InteractUp Home"
@@ -66,17 +60,19 @@ export default function Navbar({ onNavigate, onOpenPortal, onMenuToggle }) {
             </div>
           </a>
 
-          {/* Center: Wordmark (Desktop & Mobile) */}
+          {/* Center: Wordmark Card (Desktop & Mobile) */}
           <a
-            href="#hero"
+            href="/"
             onClick={(e) => {
               e.preventDefault()
-              handleLinkClick('#hero')
+              handleLinkClick('/')
             }}
-            className="flex items-baseline gap-0.5 absolute left-1/2 -translate-x-1/2 text-[#fff9eb] select-none z-20"
+            className="group flex items-baseline gap-0.5 absolute left-1/2 -translate-x-1/2 px-3.5 sm:px-5 py-1.5 sm:py-2 bg-[#5d0d18]/78 backdrop-blur-md text-[#fff9eb] border-2 border-[#fff9eb] shadow-[3px_3px_0px_#1f060a] hover:bg-[#9fb2ac] hover:text-[#1f060a] hover:border-[#1f060a] hover:-translate-y-0.5 active:translate-x-[1px] active:translate-y-[1px] transition-all duration-200 select-none z-20 whitespace-nowrap"
           >
-            <span className="font-grotesk font-bold text-lg sm:text-xl tracking-tight">interact</span>
-            <span className="font-script text-xl sm:text-2xl text-[#9fb2ac] -ml-0.5">Up</span>
+            <span className="font-grotesk font-bold text-base sm:text-xl tracking-tight">interact</span>
+            <span className="font-script text-lg sm:text-2xl text-[#9fb2ac] group-hover:text-[#5d0d18] -ml-0.5 transition-colors">
+              Up
+            </span>
             <span className="font-mono text-[9px] ml-0.5 -translate-y-2 opacity-80">™</span>
           </a>
 
@@ -96,7 +92,7 @@ export default function Navbar({ onNavigate, onOpenPortal, onMenuToggle }) {
               <DecryptText
                 text={menuOpen ? 'CLOSE' : 'MENU'}
                 triggerKey={decryptTick['M'] || 0}
-                speed={22}
+                speed={14}
               />
             </span>
             <span className="flex flex-col items-center justify-center gap-1.5 w-6">
@@ -117,8 +113,11 @@ export default function Navbar({ onNavigate, onOpenPortal, onMenuToggle }) {
 
       {/* Translucent Frosted Pixel-Glass Menu Drawer (z-[55] below header z-[60]) */}
       <div
-        className={`fixed inset-0 z-[55] transition-all duration-300 ${
-          menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        aria-hidden={!menuOpen}
+        className={`fixed inset-0 z-[55] transition-all duration-200 ${
+          menuOpen
+            ? 'opacity-100 visible pointer-events-auto'
+            : 'opacity-0 invisible pointer-events-none'
         }`}
       >
         {/* Translucent pixel backdrop — click outside to close */}
@@ -126,19 +125,25 @@ export default function Navbar({ onNavigate, onOpenPortal, onMenuToggle }) {
           type="button"
           aria-label="Close menu backdrop"
           onClick={() => setMenuOpen(false)}
-          className="absolute inset-0 w-full h-full bg-[#26080d]/68 backdrop-blur-xl halftone-light cursor-default"
+          className={`absolute inset-0 w-full h-full bg-[#26080d]/68 backdrop-blur-xl halftone-light cursor-default ${
+            menuOpen ? 'pointer-events-auto' : 'pointer-events-none'
+          }`}
           style={{ backgroundSize: '14px 14px' }}
         />
 
         <div className="relative h-full max-w-[1440px] mx-auto px-5 sm:px-10 pt-24 pb-10 flex flex-col justify-between overflow-y-auto pointer-events-none">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pointer-events-auto">
+          <div
+            className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 ${
+              menuOpen ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
+          >
             {ALL_SIDEBAR_PAGES.map((page, i) => (
               <button
                 key={page.id}
                 type="button"
                 onClick={() => handleLinkClick(page.href, `menu-${page.id}`)}
-                style={{ transitionDelay: menuOpen ? `${i * 26}ms` : '0ms' }}
-                className={`group text-left border border-[#fff9eb]/35 bg-[#5d0d18]/35 backdrop-blur-md hover:bg-[#9fb2ac] hover:border-[#1f060a] p-4 sm:p-5 transition-all duration-300 cursor-pointer flex items-center justify-between ${
+                style={{ transitionDelay: menuOpen ? `${i * 10}ms` : '0ms' }}
+                className={`group text-left border border-[#fff9eb]/35 bg-[#5d0d18]/35 backdrop-blur-md hover:bg-[#9fb2ac] hover:border-[#1f060a] p-4 sm:p-5 transition-all duration-200 cursor-pointer flex items-center justify-between ${
                   menuOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
                 }`}
               >
@@ -147,7 +152,7 @@ export default function Navbar({ onNavigate, onOpenPortal, onMenuToggle }) {
                     {page.id} // {page.tag}
                   </div>
                   <div className="font-display text-2xl sm:text-3xl tracking-wide text-[#fff9eb] group-hover:text-[#1f060a]">
-                    <DecryptText text={page.name} triggerKey={menuOpen ? 1 : 0} speed={22} />
+                    <DecryptText text={page.name} triggerKey={menuOpen ? 1 : 0} speed={14} />
                   </div>
                 </div>
                 <ArrowUpRight className="w-5 h-5 text-[#fff9eb]/75 group-hover:text-[#1f060a] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -155,7 +160,11 @@ export default function Navbar({ onNavigate, onOpenPortal, onMenuToggle }) {
             ))}
           </div>
 
-          <div className="mt-8 pt-6 border-t border-[#fff9eb]/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pointer-events-auto">
+          <div
+            className={`mt-8 pt-6 border-t border-[#fff9eb]/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
+              menuOpen ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
+          >
             <div className="font-mono text-xs text-[#fff9eb]/85">
               GLOBAL &amp; PAN-INDIA ECOSYSTEM • 6,000+ MEMBERS • 45+ CAMPUSES
             </div>

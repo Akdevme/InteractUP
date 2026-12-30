@@ -7,15 +7,18 @@ export const NAV_ITEMS = [
 ]
 
 export const ALL_SIDEBAR_PAGES = [
-  { id: '01', name: 'HOME LOUNGE', tag: 'CORE', href: '#hero' },
-  { id: '02', name: 'WHO WE ARE', tag: 'MANIFESTO', href: '#who-we-are' },
-  { id: '03', name: 'IMMERSION', tag: '13+ TRACKS', href: '#what-we-do' },
-  { id: '04', name: 'SPEAK BOOTH', tag: 'LIVE 30S', href: '#speak-booth' },
-  { id: '05', name: 'LIVE PROJECTS', tag: 'PAN-INDIA', href: '#live-projects' },
-  { id: '06', name: 'PATHWAYS & CHAPTERS', tag: '45+ CAMPUSES', href: '#pathways' },
-  { id: '07', name: 'PUBLIC SPEAKING FAQ', tag: 'GUIDE', href: '#faq' },
-  { id: '08', name: 'VOICES FROM THE CREW', tag: 'STORIES', href: '#voices' },
-  { id: '09', name: 'APPLICATION PORTAL', tag: '9 FORMS', href: '#portal' },
+  { id: '01', name: 'HOME LOUNGE', tag: 'CORE', href: '/' },
+  { id: '02', name: '30S SPEAK BOOTH', tag: 'LIVE 30S', href: '/booth' },
+  { id: '03', name: 'UNIVERSITY IMMERSION', tag: 'NEW DELHI', href: '/immersion' },
+  { id: '04', name: 'EXPERIENCE GALLERY', tag: 'ARCHIVE', href: '/gallery' },
+  { id: '05', name: 'CORE COMMITTEE', tag: 'GOVERNANCE', href: '/committee' },
+  { id: '06', name: 'COMMITTEE BENEFITS', tag: 'CHARTER', href: '/committee-benefits' },
+  { id: '07', name: 'CIRCLE MATCHMAKER', tag: '3-STEP QUIZ', href: '/matchmaker' },
+  { id: '08', name: 'STREAK ARENA', tag: 'CONQUEST', href: '/streak' },
+  { id: '09', name: 'ANNOUNCEMENTS', tag: 'NEWSLETTER', href: '/announcements' },
+  { id: '10', name: 'STARTUP LAUNCH', tag: 'SYNDICATE', href: '/startup' },
+  { id: '11', name: 'MIND NUTRIENTS', tag: 'INVITE-ONLY', href: '/nutrients' },
+  { id: '12', name: 'IMPACT & BRAND', tag: '45+ CAMPUSES', href: '/impact' },
 ]
 
 export const ECOSYSTEM_FILTERS = [

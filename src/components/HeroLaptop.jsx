@@ -515,8 +515,8 @@ export default function HeroLaptop({ compact = false, forceAutoExplode = false }
       title="Interactive 3D Exploding Pixel Laptop — hover, drag, or click"
       className={
         compact
-          ? 'relative w-[330px] h-[250px] sm:w-[440px] sm:h-[320px] md:w-[500px] md:h-[350px] cursor-grab active:cursor-grabbing select-none'
-          : 'relative w-[350px] h-[290px] sm:w-[520px] sm:h-[410px] lg:w-[700px] lg:h-[490px] cursor-grab active:cursor-grabbing select-none'
+          ? 'relative w-[300px] h-[220px] sm:w-[420px] sm:h-[300px] md:w-[480px] md:h-[330px] cursor-grab active:cursor-grabbing select-none'
+          : 'relative w-[300px] h-[230px] sm:w-[440px] sm:h-[310px] lg:w-[540px] lg:h-[340px] xl:w-[620px] xl:h-[390px] max-h-[44vh] cursor-grab active:cursor-grabbing select-none'
       }
     >
       {!compact && (

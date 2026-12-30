@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Play } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -17,7 +16,7 @@ const PIXEL_CLUSTERS = [
   { pos: 'top-1/2 -translate-y-1/2 left-4 hidden xl:grid', cells: ['#1f060a', 'transparent', '#9fb2ac', 'transparent', '#5d0d18', 'transparent', '#9fb2ac', 'transparent', '#1f060a'] },
 ]
 
-export default function WhoWeAreManifesto({ onWatchFilm }) {
+export default function WhoWeAreManifesto() {
   const sectionRef = useRef(null)
   const wordsRef = useRef([])
   const [burstIdx, setBurstIdx] = useState(null)
@@ -57,51 +56,9 @@ export default function WhoWeAreManifesto({ onWatchFilm }) {
   }, [])
 
   return (
-    <section id="who-we-are" ref={sectionRef} className="relative z-30 w-full -mt-12 sm:-mt-16">
-      {/* Peeking floating [WATCH FILM] + orange strip bar above the paper tear */}
-      <div className="max-w-[1040px] mx-auto px-4 flex flex-col items-center relative z-10 pointer-events-none">
-        <button
-          type="button"
-          onClick={onWatchFilm}
-          className="pointer-events-auto mb-0 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest px-5 py-2 bg-[#1f060a] text-[#fff9eb] border-2 border-[#fff9eb] hover:bg-[#9fb2ac] hover:text-[#1f060a] transition-colors inline-flex items-center gap-2 cursor-pointer"
-        >
-          <Play className="w-3.5 h-3.5" />
-          [ WATCH FILM ]
-        </button>
-        <div className="w-full max-w-[920px] h-5 bg-[#9fb2ac] border-x-2 border-t-2 border-[#1f060a] flex items-center px-3 gap-1.5 translate-y-2">
-          <span className="w-2.5 h-2.5 bg-[#5d0d18] border border-[#1f060a]" />
-          <span className="w-2.5 h-2.5 bg-[#fff9eb] border border-[#1f060a]" />
-          <span className="w-2.5 h-2.5 bg-[#16c96c] border border-[#1f060a]" />
-          <span className="font-mono text-[9px] font-bold tracking-wider text-[#1f060a] ml-1 uppercase">
-            INTERACTUP™ MANIFESTO
-          </span>
-        </div>
-      </div>
-
-      {/* Authentic Jagged Paper-Cut SVG Top Edge */}
-      <div className="w-full overflow-hidden leading-none relative z-20 -mb-[1px]">
-        <svg
-          viewBox="0 0 1440 58"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-          className="w-full h-[36px] sm:h-[52px] block"
-        >
-          <path
-            d="M0 32L32 16L68 38L108 18L142 35L188 12L232 34L276 20L322 40L368 15L414 33L462 19L508 38L556 14L604 36L652 21L698 42L748 13L796 34L844 19L892 37L940 16L988 35L1036 22L1084 39L1132 15L1180 34L1228 18L1276 38L1324 14L1372 33L1410 17L1440 28V58H0V32Z"
-            fill="#fff9eb"
-          />
-          <path
-            d="M0 32L32 16L68 38L108 18L142 35L188 12L232 34L276 20L322 40L368 15L414 33L462 19L508 38L556 14L604 36L652 21L698 42L748 13L796 34L844 19L892 37L940 16L988 35L1036 22L1084 39L1132 15L1180 34L1228 18L1276 38L1324 14L1372 33L1410 17L1440 28"
-            stroke="#1f060a"
-            strokeWidth="2.5"
-            fill="none"
-          />
-        </svg>
-      </div>
-
+    <section id="who-we-are" ref={sectionRef} className="relative z-30 w-full border-t-4 border-[#1f060a]">
       {/* Cream Editorial Paper Body with Theme Pixel Burst Accents */}
-      <div className="relative w-full bg-[#fff9eb] pt-14 sm:pt-20 pb-16 sm:pb-20 px-5 sm:px-8 lg:px-12 z-20 overflow-hidden">
+      <div className="relative w-full bg-[#fff9eb] pt-16 sm:pt-24 pb-16 sm:pb-20 px-5 sm:px-8 lg:px-12 z-20 overflow-hidden">
         {/* Scattered animated theme pixel clusters */}
         {PIXEL_CLUSTERS.map((cluster, ci) => (
           <div

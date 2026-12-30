@@ -33,7 +33,7 @@ function EcosystemCard({ card, index, onOpenPortal }) {
       ref={cardRef}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`group relative bg-[#fff9eb] border-b-2 border-r-2 border-[#1f060a] p-6 sm:p-7 flex flex-col justify-between transition-all duration-700 ${
+      className={`group relative bg-[#fff9eb] hover:bg-[#f4eee0] border-b-2 border-r-2 border-[#1f060a] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
         touchVisible
           ? 'opacity-100 translate-x-0'
           : fromLeft
@@ -160,7 +160,7 @@ export default function WhatWeDoGrid({ onOpenPortal }) {
                 className={`font-mono text-[11px] font-bold tracking-wider uppercase px-3.5 py-2 border-2 border-[#1f060a] transition-all cursor-pointer ${
                   active
                     ? 'bg-[#1f060a] text-[#9fb2ac] brutal-shadow-sm'
-                    : 'bg-[#fff9eb] text-[#1f060a] hover:bg-[#9fb2ac]'
+                    : 'bg-[#fff9eb] text-[#1f060a] hover:bg-[#9fb2ac] hover:-translate-y-0.5'
                 }`}
               >
                 {filter.label}

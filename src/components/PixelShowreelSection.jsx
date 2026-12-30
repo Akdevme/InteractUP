@@ -87,9 +87,6 @@ export default function PixelShowreelSection({ filmOpen, onToggleFilm }) {
       ctx.fillStyle = '#1b0509'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
 
-      const bandTop = rows * 0.34
-      const bandBottom = rows * 0.56
-
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const idx = r * cols + c
@@ -110,33 +107,26 @@ export default function PixelShowreelSection({ filmOpen, onToggleFilm }) {
             }
           }
 
-          // Jagged wave edge for the central black band (like screenshot 3)
-          const wave = Math.sin(c * 0.55 + (modeRef.current === 'auto' ? time * 1.8 : 0)) * 0.85
-          const inDarkBand = r > bandTop + wave && r < bandBottom - wave
-
           const glow = Math.min(gridGlow[idx], 1)
 
-          if (inDarkBand && glow < 0.15) {
-            // Subtle drifting auto-pixel flecks inside the black band
-            if (modeRef.current === 'auto') {
-              const pulse = Math.sin(c * 1.7 + r * 2.3 + time * 2.6)
-              if (pulse > 0.93) {
-                ctx.fillStyle = '#5d0d18'
-                ctx.fillRect(px + 2, py + 2, cellSize - 4, cellSize - 4)
-              }
-            }
-            continue
-          }
+          // Smooth uniform halftone outer matrix blocks with gentle flowing wave
+          const wavePulse =
+            modeRef.current === 'auto'
+              ? 0.5 + 0.5 * Math.sin(c * 0.25 + r * 0.25 - time * 1.4)
+              : 0.35
 
-          // Crimson halftone outer matrix blocks
-          const baseRed = glow > 0.1 ? `rgba(${Math.round(93 + glow * 66)}, ${Math.round(13 + glow * 165)}, ${Math.round(24 + glow * 148)}, ${0.95})` : '#6b121e'
+          const baseRed =
+            glow > 0.1
+              ? `rgba(${Math.round(93 + glow * 66)}, ${Math.round(13 + glow * 165)}, ${Math.round(24 + glow * 148)}, 0.95)`
+              : `rgba(107, 18, 30, ${0.72 + wavePulse * 0.24})`
 
           ctx.fillStyle = baseRed
           ctx.fillRect(px + 1, py + 1, cellSize - 2, cellSize - 2)
 
-          // Inner dark pixel square (signature mosaic look from screenshot 3)
+          // Smooth inner dark pixel square
           if (glow < 0.55) {
-            const innerRatio = modeRef.current === 'auto' ? 0.34 + Math.max(0, Math.sin(c * 0.4 + r * 0.4 + time * 1.5)) * 0.12 : 0.36
+            const innerRatio =
+              modeRef.current === 'auto' ? 0.32 + wavePulse * 0.08 : 0.35
             const pad = Math.round(cellSize * innerRatio)
             ctx.fillStyle = '#1a0508'
             ctx.fillRect(px + pad, py + pad, cellSize - pad * 2, cellSize - pad * 2)

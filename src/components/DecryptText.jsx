@@ -9,6 +9,7 @@ export default function DecryptText({ text, triggerKey = 0, className = '', spee
   const scramble = () => {
     if (frameRef.current) clearInterval(frameRef.current)
     let iteration = 0
+    const step = Math.max(1.2, text.length / 8)
     frameRef.current = setInterval(() => {
       setDisplay(
         text
@@ -20,7 +21,7 @@ export default function DecryptText({ text, triggerKey = 0, className = '', spee
           })
           .join(''),
       )
-      iteration += 0.55
+      iteration += step
       if (iteration >= text.length) {
         clearInterval(frameRef.current)
         setDisplay(text)
@@ -30,6 +31,7 @@ export default function DecryptText({ text, triggerKey = 0, className = '', spee
 
   useEffect(() => {
     if (triggerKey > 0) scramble()
+    else setDisplay(text)
     return () => {
       if (frameRef.current) clearInterval(frameRef.current)
     }
