@@ -21,7 +21,7 @@
 
 | Contributor | Role | Profile |
 | :--- | :--- | :--- |
-| **Akdevme** | Creator & Co-Developer | [@Akdevme](https://github.com/Akdevme) |
+| **Akdevme** | reimagine Creator & Co-Developer | [@Akdevme](https://github.com/Akdevme) |
 | **snowieedev** | Redesign, Architecture & Co-Developer | [@snowieedev](https://github.com/snowieedev) |
 
 </div>
