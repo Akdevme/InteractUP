@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Minus, Play, Search, Square, X } from 'lucide-react'
 import { SHOWREEL_PROMPTS } from '../data/interactupData'
+import VideoPlayer from './VideoPlayer'
 
 export default function PixelShowreelSection({ filmOpen, onToggleFilm }) {
   const canvasRef = useRef(null)
@@ -187,30 +188,13 @@ export default function PixelShowreelSection({ filmOpen, onToggleFilm }) {
         </div>
 
         {/* Window Screen Body */}
-        <div className="relative aspect-[16/9] w-full bg-[#5d0d18] flex flex-col items-center justify-center p-6 sm:p-12 overflow-hidden">
+        <div
+          className={`relative aspect-[16/9] w-full bg-[#5d0d18] flex flex-col items-center justify-center overflow-hidden ${
+            filmOpen ? 'p-0' : 'p-6 sm:p-12'
+          }`}
+        >
           {filmOpen ? (
-            <div className="relative w-full h-full flex flex-col items-center justify-center bg-[#1f060a] border-2 border-[#fff9eb] overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1400&q=80"
-                alt="InteractUp stage showcase"
-                className="absolute inset-0 w-full h-full object-cover opacity-55"
-              />
-              <div className="relative z-10 text-center px-6">
-                <div className="font-mono text-xs tracking-widest uppercase text-[#9fb2ac] mb-2">
-                  ● NOW PLAYING — INTERACTUP 2026 REEL
-                </div>
-                <h3 className="font-display text-3xl sm:text-5xl text-[#fff9eb] tracking-wide mb-4">
-                  6,000+ VOICES. ZERO STAGE FEAR.
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => onToggleFilm(false)}
-                  className="font-mono text-xs font-bold uppercase px-4 py-2 bg-[#9fb2ac] text-[#1f060a] border-2 border-[#1f060a] hover:bg-[#fff9eb] transition-colors cursor-pointer"
-                >
-                  ← BACK TO PROMPT BAR
-                </button>
-              </div>
-            </div>
+            <VideoPlayer onClose={() => onToggleFilm(false)} />
           ) : (
             <>
               {/* Massive centered pill search bar (just like screenshot 3!) */}
